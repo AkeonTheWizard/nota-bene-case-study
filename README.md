@@ -3,7 +3,7 @@
 > An AI app that turns chaotic WhatsApp parent chats into clear, actionable cards.
 > Designed, built and shipped by one person with a team of AI coding agents.
 
-[Google Play](https://play.google.com/store/apps/details?id=com.notabene.app) · Android live · iPhone in progress · source code is private
+[Google Play](https://play.google.com/store/apps/details?id=com.notabene.app) · Android live · iPhone in progress · product source is private, reference code and evals are in this repository
 
 <p align="center">
   <img src="screens/1-cards.png" width="250" alt="Cards for a child: schedule and homework">
@@ -12,6 +12,24 @@
 </p>
 
 ---
+
+## Code in this repository
+
+The product source is private. This repository holds a runnable reference of its core ideas, with tests and evals:
+
+| Folder | What is inside |
+|---|---|
+| [`recognition-core/`](recognition-core) | The source check that every model answer must pass, and the durable job that makes a slow, failing model call safe to retry and safe to pay for |
+| [`evals/`](evals) | Ten synthetic chats in Russian, Hebrew and English with gold answers; a seeded-fault eval of the source check; a model eval runner |
+| [`agents/CONSTITUTION.md`](agents/CONSTITUTION.md) | The rules my AI coding agents work under |
+| [`daily-brief/`](daily-brief) | A small standalone tool that turns daily store, ads and product numbers into a brief with flags |
+
+```
+npm test             # 27 tests, Node 20 or newer, no dependencies
+npm run eval:gate    # 160 damaged answers stopped, 0 of 130 correct answers rejected
+```
+
+The code here was written the way the product is: I set the contract and the acceptance checks, AI agents wrote the code and the tests under the rules in `agents/`. The production prompt is not published; the prompt in `recognition-core` is a short demonstration of the same contract.
 
 ## The problem
 

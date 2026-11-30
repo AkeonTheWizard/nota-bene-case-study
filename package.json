@@ -1,0 +1,13 @@
+{
+  "name": "nota-bene-case-study",
+  "private": true,
+  "type": "module",
+  "description": "Public reference code and evals for the Nota Bene recognition pipeline",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "eval:gate": "node evals/run.mjs --gate",
+    "eval:model": "node evals/run.mjs --model",
+    "brief": "node daily-brief/brief.mjs daily-brief/sample"
+  }
+}

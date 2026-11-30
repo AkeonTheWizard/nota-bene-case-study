@@ -1,0 +1,9 @@
+{
+  "date": "2026-01-14",
+  "store": { "installs": 35, "installedDevices": 517 },
+  "ads": [
+    { "name": "Video A", "spend": 91.0, "installs": 5 },
+    { "name": "Static B", "spend": 60.2, "installs": 2 }
+  ],
+  "product": { "firstOpens": 26, "firstImports": 7 }
+}
